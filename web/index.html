@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DEMOPOLISIUM</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Lottie + html2canvas via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script type="module" src="./js/index.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>DEMOPOLISIUM</h1>
+      
+    </div>
+
+    <div id="stage" class="canvas">
+<div class="palms">
+  <div id="handUpWrap"></div>
+  <div id="handDownWrap"></div>
+
+  <!-- FX layers -->
+  <svg id="fx-svg" style="position:absolute;inset:0;z-index:2;pointer-events:none"></svg>
+  <canvas id="spark-canvas" style="position:absolute;inset:0;z-index:3;pointer-events:none"></canvas>
+</div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-row">
+  <span class="left-label">Free Will</span>
+  <input id="c_fw" type="range" min="-100" max="100" step="1" value="0">
+  <span class="right-label">Determenism</span>
+</div>
+
+<div class="ctrl-row">
+  <span class="left-label">Planet</span>
+  <input id="hl_p" type="range" min="-100" max="100" step="1" value="0">
+  <span class="right-label">Home Land</span>
+</div>
+
+<div class="ctrl-row">
+  <span class="left-label">Interaction</span>
+  <input id="ss_i" type="range" min="-100" max="100" step="1" value="0">
+  <span class="right-label">Self-sufficiency</span>
+</div>
+
+<div class="ctrl-row">
+  <span class="left-label">Diversity</span>
+  <input id="col_div" type="range" min="-6" max="6" step="1" value="0">
+  <span class="right-label">Collectivity</span>
+</div>
+
+<output id="c_fw_out" hidden></output>
+<output id="hl_p_out" hidden></output>
+<output id="ss_i_out" hidden></output>
+<output id="col_div_out" hidden></output>
+<!--
+      <div class="buttonbar">
+        <button id="submitBtn" class="btn">submit</button>
+      </div>-->
+    </div>
+  </div>
+</body>
+</html>

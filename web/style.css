@@ -1,0 +1,165 @@
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #888;
+  --accent: #fff;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow-x:hidden;}
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 1100px; margin: 0 auto; padding: 16px;
+}
+
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.header h1 { font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin:0; }
+
+/* --- Stage --- */
+.canvas {
+  position: relative;
+  width: 100%;
+  max-width: 260px;          /* limit width on larger screens */
+  aspect-ratio: 9/16;        /* portrait orientation, half-screen feel */
+  margin: 0 auto;
+  border: 1px solid #222;
+  background: #000;
+  overflow: hidden;
+}
+
+/* --- Palms layout: vertical stack, centered --- */
+.palms {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Responsive hand scaling */
+:root {
+  --hand-width: min(26vw, 110px);   /* scales with screen width but capped at 180px */
+  --meet-overlap: 0px;              /* small tuck at the wrist */
+}
+
+/* Apply sizing */
+#handUpWrap svg,
+#handDownWrap svg {
+  display: block;
+  width: var(--hand-width);
+  height: auto;
+}
+
+/* Join wrists neatly */
+#handUpWrap   { margin-bottom: calc(-1 * var(--meet-overlap)); }
+#handDownWrap { margin-top: 0; }
+
+/* FX layers */
+#fx-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#spark-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* outline styling */
+#handUpWrap svg #contour,
+#handDownWrap svg #contour {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 1;
+}
+
+/* tip guides stay invisible */
+#handUpWrap [id$="_tip"], #handDownWrap [id$="_tip"],
+#handUpWrap [id$="_x5F_tip"], #handDownWrap [id$="_x5F_tip"] {
+  fill: none !important;
+  stroke: none !important;
+}
+
+/* 4) Keep animations under the hands for this iteration */
+#lottie-stepped, #lottie-continuous, #spark-canvas{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+}
+
+.controls {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;    /* keep everything within phone width */
+  margin-inline: auto; /* center the block */
+}
+
+/* One row: left label, slider, right label */
+.ctrl-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto; /* 👈 shrink to content */
+  align-items: center;
+  column-gap: 6px;
+}
+
+/* Style the spans you actually use */
+.left-label,
+.right-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;   /* keeps short labels on one line */
+}
+
+/* Optional: if any label text is very long, allow wrapping on the right side only */
+.right-label {
+  white-space: normal;
+  text-align: right;
+}
+
+/* Slider */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  margin: 0;             /* 👈 no extra side margin that can cause overflow */
+  background: #222;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#fff;
+  cursor:pointer;
+  border:1px solid #000;
+}
+
+.buttonbar { margin-top: 12px; display:flex; gap:8px; }
+.btn {
+  background: transparent; color: var(--fg); border:1px solid #333; padding:8px 12px; cursor:pointer;
+  text-transform: uppercase; font-size: 12px; letter-spacing:.08em;
+}
+.btn:hover { border-color:#666; }
+.gallery-grid {
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:10px; margin-top:12px;
+}
+.card { border:1px solid #111; aspect-ratio:1/1; overflow:hidden; }
+.card img { width:100%; height:100%; object-fit:cover; display:block; }
+.info { color: var(--muted); font-size: 12px; margin-top: 10px; line-height:1.6; }
+.center { text-align:center; }
